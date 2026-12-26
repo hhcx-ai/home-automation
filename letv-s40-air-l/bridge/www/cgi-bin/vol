@@ -1,0 +1,8 @@
+#!/system/bin/sh
+BB=/system/bin/busybox
+V=$(echo "$QUERY_STRING" | $BB sed -n 's/.*v=\([a-z]*\).*/\1/p')
+case "$V" in
+ up) C=24;; down) C=25;; mute) C=91;; *) $BB printf 'Content-Type: application/json\r\n\r\n{"ok":false}\n'; exit 0;;
+esac
+/system/bin/input keyevent $C >/dev/null 2>&1
+$BB printf 'Content-Type: application/json\r\n\r\n{"ok":true}\n'

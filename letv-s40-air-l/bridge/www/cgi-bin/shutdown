@@ -1,0 +1,4 @@
+#!/system/bin/sh
+BB=/system/bin/busybox
+$BB printf 'Content-Type: application/json\r\n\r\n{"ok":true,"action":"shutdown"}\n'
+(/system/bin/sleep 1; /system/bin/svc power shutdown) >/dev/null 2>&1 &

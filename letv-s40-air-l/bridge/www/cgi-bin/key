@@ -1,0 +1,13 @@
+#!/system/bin/sh
+BB=/system/bin/busybox
+C=$(echo "$QUERY_STRING" | $BB sed -n 's/.*code=\([^&]*\).*/\1/p')
+case "$C" in
+ HOME) C=3;; BACK) C=4;; UP) C=19;; DOWN) C=20;; LEFT) C=21;; RIGHT) C=22;;
+ OK|ENTER) C=23;; VOLUP) C=24;; VOLDOWN) C=25;; POWER) C=26;; MENU) C=82;;
+ MUTE) C=91;; PLAYPAUSE) C=85;; POWER_OFF) C=26;;
+esac
+case "$C" in
+ ''|*[!0-9]*) $BB printf 'Content-Type: application/json\r\n\r\n{"ok":false,"err":"bad code"}\n'; exit 0;;
+esac
+/system/bin/input keyevent "$C" >/dev/null 2>&1
+$BB printf 'Content-Type: application/json\r\n\r\n{"ok":true,"code":"%s"}\n' "$C"

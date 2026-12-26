@@ -1,0 +1,11 @@
+#!/system/bin/sh
+BB=/system/bin/busybox
+PKG=$(echo "$QUERY_STRING" | $BB sed -n 's/.*pkg=\([^&]*\).*/\1/p')
+case "$PKG" in
+ ''|*[!0-9A-Za-z_.]*) $BB printf 'Content-Type: application/json\r\n\r\n{"ok":false,"err":"bad pkg"}\n'; exit 0;;
+esac
+OUT=$(/system/bin/monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 2>&1)
+case "$OUT" in
+ *"Events injected"*) $BB printf 'Content-Type: application/json\r\n\r\n{"ok":true,"pkg":"%s"}\n' "$PKG";;
+ *) $BB printf 'Content-Type: application/json\r\n\r\n{"ok":false,"pkg":"%s","err":"no launcher activity"}\n' "$PKG";;
+esac

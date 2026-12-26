@@ -1,0 +1,4 @@
+#!/system/bin/sh
+BB=/system/bin/busybox
+L=$(/system/bin/pm list packages -3 | $BB sed 's/package://')
+$BB printf 'Content-Type: application/json\r\n\r\n{"packages":["%s"]}\n' "$(echo $L | $BB sed 's/ /","/g')"

@@ -1,0 +1,8 @@
+#!/system/bin/sh
+BB=/system/bin/busybox
+ACT=$(/system/bin/dumpsys activity activities | $BB grep -m1 mFocusedActivity)
+APP=$(echo "$ACT" | $BB awk '{print $4}' | $BB sed 's/}.*//')
+PWR=$(/system/bin/dumpsys power)
+SCREEN=$(echo "$PWR" | $BB grep -m1 mScreenOn | $BB sed 's/.*=//')
+WAKE=$(echo "$PWR" | $BB grep -m1 mWakefulness | $BB sed 's/.*=//')
+$BB printf 'Content-Type: application/json\r\nCache-Control: no-store\r\n\r\n{"screen":"%s","wake":"%s","app":"%s"}\n' "$SCREEN" "$WAKE" "$APP"

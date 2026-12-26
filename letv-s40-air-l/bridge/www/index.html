@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>乐视电视遥控</title>
+<style>body{font-family:sans-serif;max-width:420px;margin:20px auto;padding:0 12px}button{font-size:18px;padding:12px 18px;margin:4px;border-radius:10px;border:1px solid #ccc;background:#f7f7f7}button:active{background:#ddd}.row{display:flex;flex-wrap:wrap;justify-content:center}#st{color:#666;margin:10px 0}</style></head><body>
+<h3>乐视电视 S40 Air L</h3><div id="st">加载中...</div>
+<div class="row"><button onclick="k('HOME')">主页</button><button onclick="k('BACK')">返回</button><button onclick="k('MENU')">菜单</button></div>
+<div class="row"><button onclick="k('UP')">↑</button></div>
+<div class="row"><button onclick="k('LEFT')">←</button><button onclick="k('OK')">确定</button><button onclick="k('RIGHT')">→</button></div>
+<div class="row"><button onclick="k('DOWN')">↓</button></div>
+<div class="row"><button onclick="k('VOLUP')">音量+</button><button onclick="k('VOLDOWN')">音量-</button><button onclick="k('MUTE')">静音</button></div>
+<div class="row"><button onclick="a('org.xbmc.kodi')">Kodi</button><button onclick="a('com.cibn.tv')">CIBN</button><button onclick="a('com.ktcp.video')">腾讯</button></div>
+<div class="row"><button onclick="if(confirm('确定关机？'))fetch('cgi-bin/shutdown')">关机</button></div>
+<script>
+const $=id=>document.getElementById(id);
+async function k(c){await fetch('cgi-bin/key?code='+c)}
+async function a(p){await fetch('cgi-bin/app?pkg='+p)}
+async function st(){try{const j=await (await fetch('cgi-bin/state')).json();$('st').textContent='屏幕:'+j.screen+' 前台:'+j.app}catch(e){$('st').textContent='连接失败'}}
+st();setInterval(st,5000);
+</script></body></html>
