@@ -120,7 +120,7 @@ MIT License
 - 持久 root：`/system/xbin/procmem` 已是常驻 root 载荷，冷启动后直接 `/system/xbin/procmem <脚本>` 跑 root 命令
 - 开机自启：`/system/etc/install-recovery.sh`（init.rc flash_recovery 服务）末尾追加启动 `/data/local/tvbridge/start.sh`
 - HTTP 桥接：`http://192.168.2.108:18760`（busybox httpd + root CGI，接口 `/cgi-bin/state|key|app|apps|vol|shutdown`，根页是手机遥控页）；脚本见 `bridge/`
-- HA：`/opt/homeassistant/config/packages/letv_tv.yaml`（sensor + binary_sensor + rest_command + 14 个 script.letv_*）
+- HA：custom component `custom_components/letv_tv`（源码在 `ha/letv_tv/`），config entry 挂在设备「乐视电视 S40 Air L」下：media_player.letv_tv + sensor.letv_tv_app + binary_sensor.letv_tv_screen + 11 个 button.letv_tv_*；旧 packages/letv_tv.yaml 已停用
 - 限制：关机/真待机后断网不能远程开；自动熄屏浅睡可发 POWER 键唤醒；不能切 HDMI 源
 
 详见 `references/ha-bridge.md`。

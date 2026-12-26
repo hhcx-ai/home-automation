@@ -83,3 +83,14 @@ fi
 - `rest_command.letv_key / letv_app / letv_vol / letv_shutdown`
 - 脚本 `script.letv_home/back/ok/up/down/left/right/vol_up/vol_down/mute/kodi/tencent/shutdown/power`
 - HA 启动：`wsl -d UbuntuHA -e bash /usr/local/bin/ha-start.sh`（含 dockerd 启动与 `exec tail -f /dev/null` 保活）
+
+## 6. 设备卡片（custom component，2026-12-26 补）
+
+`/opt/homeassistant/config/custom_components/letv_tv/`（源码同步在本仓 `ha/letv_tv/`），走 config entry：
+- `.storage/core.config_entries` 里的条目：domain `letv_tv`、unique_id `s40airl`、data `{host: 192.168.2.108, port: 18760}`、title `乐视电视 S40 Air L`（也可以用 HA 界面「添加集成 → 乐视电视 S40 Air L 桥接」走 config flow 添加）
+- 设备：`乐视电视 S40 Air L`（Letv / S40 Air L / EUI 6.0.069S），全部实体挂在它下面：
+  - `media_player.letv_tv`：开关（on=亮屏/off=熄屏，unavailable=失联）、音量+/-、静音、切源（主页/Kodi/腾讯视频/CIBN 等）
+  - `sensor.letv_tv_app`（当前应用）、`binary_sensor.letv_tv_screen`（屏幕亮）
+  - 按钮 11 个：`button.letv_tv_home/back/up/down/left/right/ok/vol_up/vol_down/mute/shutdown`
+- 旧 `packages/letv_tv.yaml` 已停用，挪到 `config/letv_tv.yaml.old-rest`；`configuration.yaml` 不再需要 letv 的 YAML 平台段
+- 注意 config entry 不能在 HA 运行时手改 `.storage`，要 `docker stop homeassistant` 后改再启
