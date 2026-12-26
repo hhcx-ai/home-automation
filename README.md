@@ -10,7 +10,7 @@
 
 ### [letv-s40-air-l](letv-s40-air-l/)
 
-老乐视 S40 Air L（S40AirL / H5000 / MStar 918 / Android 4.3）去 15 秒开机广告、精简预装、ADB 常开、平台签名极简桌面替换的实战记录。含完整操作手册、踩坑救砖、桌面源码与离线精简镜像补丁。全部步骤只在 EUI 6.0.069S（`V2202RCN02C060069B04231S`）上验证过，其他版本不要照搬。
+老乐视 S40 Air L（S40AirL / H5000 / MStar 918 / Android 4.3）去 15 秒开机广告、精简预装、ADB 常开、平台签名极简桌面替换的实战记录，以及接 Home Assistant 的整套方案（持久 root、install-recovery 开机钩子、busybox httpd root CGI 桥接、HA 自定义集成 letv_tv 设备卡片）。含完整操作手册、踩坑救砖、桌面源码、离线精简镜像补丁与系统补丁块。全部步骤只在 EUI 6.0.069S（`V2202RCN02C060069B04231S`）上验证过，其他版本不要照搬。
 
 ## 边界
 

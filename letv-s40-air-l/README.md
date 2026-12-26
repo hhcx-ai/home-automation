@@ -124,3 +124,12 @@ MIT License
 - 限制：关机/真待机后断网不能远程开；自动熄屏浅睡可发 POWER 键唤醒；不能切 HDMI 源
 
 详见 `references/ha-bridge.md`。
+
+## 目录速查
+
+- `references/playbook.md`、`pitfalls.md`、`device-notes.md`：刷机/精简/救砖
+- `references/ha-bridge.md`：接 HA 全流程（持久 root、开机钩子、桥接、设备卡片）
+- `bridge/`：电视端 `/data/local/tvbridge/` 源文件（busybox httpd + CGI）
+- `ha/letv_tv/`：HA custom component 源码（`ha/README.md` 有安装说明）
+- `assets/system-patches/`：`syspatch3/4.bin`（精简）、`procmem_patch2.bin`（持久 root）、`ir_block.bin`（开机钩子）
+- `scripts/`：`apply_system_patch.py`、`sign_apk_v1.py`、`tvconfig_patch.py`、`mk_install_recovery_block.py`

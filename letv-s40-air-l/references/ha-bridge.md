@@ -1,7 +1,27 @@
-# 接 Home Assistant：持久 root + 开机自启 HTTP 桥接
+# 接 Home Assistant：持久 root + 开机自启 HTTP 桥接 + HA 设备卡片
 
-> 2026-12-26 落地并冷重启验收通过（EUI 6.0.069S）。
+> 2026-12-26 落地并冷重启验收通过（EUI 6.0.069S，IP 192.168.2.108）。
+> 相关文件：`bridge/`（电视端脚本，部署到 `/data/local/tvbridge/`）、`ha/letv_tv/`（HA 自定义集成源码）、`assets/system-patches/procmem_patch2.bin`（持久 root 块补丁，12288B，md5 `0bc88ae41922179fed4b89f04f1ac08c`，写物理块 127948 起 3 块）、`assets/system-patches/ir_block.bin`（开机钩子块补丁，4096B，md5 `eda317d8cda9800cdb17a83203a5c140`，写物理块 32768）、`scripts/mk_install_recovery_block.py`（生成 ir_block.bin）。
 
+## 0. 从镜像/电视复现全流程（速查）
+
+```sh
+# A. 持久 root（需先在临时 root 下；procmem_patch2.bin 来自 dcow 改出的 9500B 载荷补齐成 3 块）
+busybox setuidgid 1000 busybox dd if=/dev/block/mmcblk0p9 of=/data/sys_persist.img bs=1M  # 512MB，可省
+# 把 procmem_patch2.bin 推到 /data/local/tmp 后：
+busybox setuidgid 1000 busybox dd if=/data/local/tmp/procmem_patch2.bin of=/dev/block/mmcblk0p9 bs=4096 seek=127948 conv=notrunc
+# 回读 md5 应为 0bc88ae41922179fed4b89f04f1ac08c；冷重启后 /system/xbin/procmem id -> uid=0
+
+# B. 开机钩子（写 1 块）
+busybox setuidgid 1000 busybox dd if=/data/local/tmp/ir_block.bin of=/dev/block/mmcblk0p9 bs=4096 seek=32768 count=1 conv=notrunc
+# 回读该块 md5 应为 eda317d8cda9800cdb17a83203a5c140；冷重启后文件视角才变成新脚本
+
+# C. 桥接文件：把 bridge/ 下 start.sh 与 www/ 推到 /data/local/tvbridge（先 root mkdir + chmod 777 目录），
+#    adb shell chmod 755 start.sh www/cgi-bin/*；冷重启后 httpd 自动监听 18760
+
+# D. HA：复制 ha/letv_tv/ 到 /config/custom_components/letv_tv/，重启，
+#    设置→设备与服务→添加集成→「乐视电视 S40 Air L 桥接」（host 192.168.2.108 / port 18760）
+```
 ## 1. 持久 root（写入 /system）
 
 `/system/xbin/procmem` 被替换成常驻 root 载荷（9500 字节，md5 `9b1f335f030c4e636d5a12c2574db0aa`，仍是 setuid，权限 `-rwsr-sr-x root root`）。
